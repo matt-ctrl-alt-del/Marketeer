@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7ugjleakfi4n"]
+
+[ext_resource type="Script" uid="uid://d4lg0a1x2m3ye" path="res://scripts/splash_screen.gd" id="1_n4g2v"]
+
+[node name="Splash_screen" type="Control" unique_id=1004358619]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n4g2v")
+
+[node name="Godot" type="AnimatedSprite2D" parent="." unique_id=600985314]
+
+[node name="Matt_not_found" type="AnimatedSprite2D" parent="." unique_id=1088612366]

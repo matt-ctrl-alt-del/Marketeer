@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c2vaavxnhbfsq"]
+
+[ext_resource type="Script" uid="uid://chfehxffk8pvt" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://btqb2p3h7jll5" path="res://scenes/fade_transition.tscn" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://bmxrh18ympfls" path="res://scenes/touch_conrols.tscn" id="3_bqqt6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rtw2f"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8ln24"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wu84c"]
+content_margin_left = 10.0
+vertical = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bqqt6"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rtw2f"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_oa1go"]
+content_margin_left = 10.0
+vertical = true
+
+[node name="Main_menu" type="Control" unique_id=471062300]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1060143019]
+z_index = 3
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -29.0
+offset_right = 138.0
+offset_bottom = 29.0
+grow_vertical = 2
+
+[node name="Play" type="Button" parent="VBoxContainer" unique_id=701957788]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_rtw2f")
+theme_override_styles/pressed = SubResource("StyleBoxLine_8ln24")
+theme_override_styles/hover = SubResource("StyleBoxLine_wu84c")
+text = "Play"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=990726480]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bqqt6")
+theme_override_styles/pressed = SubResource("StyleBoxLine_rtw2f")
+theme_override_styles/hover = SubResource("StyleBoxLine_oa1go")
+text = "Exit"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=756560214]
+
+[node name="Fade_transition" parent="CanvasLayer" unique_id=1213609000 instance=ExtResource("2_ekxnf")]
+
+[node name="Control_Touch_Controls" type="Control" parent="." unique_id=1064105950]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Touch_Conrols" parent="Control_Touch_Controls" unique_id=543413997 instance=ExtResource("3_bqqt6")]
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]
