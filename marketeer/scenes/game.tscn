@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://btqb2p3h7jll5" path="res://scenes/fade_transition.tscn" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bmxrh18ympfls" path="res://scenes/touch_conrols.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://cwt87hgox7x4j" path="res://scenes/player.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://1dhc38q0djkq" path="res://scenes/map.tscn" id="5_iywne"]
 
 [node name="game" type="Node2D" unique_id=1285888963]
 script = ExtResource("1_uwrxv")
@@ -21,3 +22,6 @@ offset_bottom = 40.0
 [node name="Touch_Conrols" parent="Control_Touch_Controls" unique_id=543413997 instance=ExtResource("3_lnu2h")]
 
 [node name="player" parent="." unique_id=69388051 instance=ExtResource("4_lbhrr")]
+position = Vector2(-17, -45)
+
+[node name="map" parent="." unique_id=1463798315 instance=ExtResource("5_iywne")]
