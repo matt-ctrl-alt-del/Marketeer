@@ -1,12 +1,25 @@
 [gd_scene format=3 uid="uid://bmxrh18ympfls"]
 
+[ext_resource type="Texture2D" uid="uid://bu3xlansf2vrp" path="res://sprites/ui/icon_arrow_left.png" id="1_5kb70"]
+[ext_resource type="Texture2D" uid="uid://dsod5us6fqjmn" path="res://sprites/ui/icon_arrow_right.png" id="2_07070"]
+[ext_resource type="Texture2D" uid="uid://c7cb7q0jcaob6" path="res://sprites/ui/icon_jump.png" id="3_wdb06"]
+
 [node name="Touch_Conrols" type="CanvasLayer" unique_id=543413997]
 
 [node name="Left" type="TouchScreenButton" parent="." unique_id=843334886]
 position = Vector2(100, 500)
+texture_normal = ExtResource("1_5kb70")
+texture_pressed = ExtResource("1_5kb70")
+action = "move_left"
 
 [node name="Right" type="TouchScreenButton" parent="." unique_id=362378420]
 position = Vector2(200, 500)
+texture_normal = ExtResource("2_07070")
+texture_pressed = ExtResource("2_07070")
+action = "move_right"
 
 [node name="Jump" type="TouchScreenButton" parent="." unique_id=1996161336]
 position = Vector2(1000, 500)
+texture_normal = ExtResource("3_wdb06")
+texture_pressed = ExtResource("3_wdb06")
+action = "jump"
