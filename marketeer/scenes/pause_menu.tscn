@@ -48,10 +48,10 @@ grow_vertical = 2
 
 [node name="Resume" type="Button" parent="VBoxContainer" unique_id=1674070053]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_pressed_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_hover_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
 theme_override_fonts/font = ExtResource("1_n87rw")
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxEmpty_uahpa")
@@ -62,10 +62,10 @@ alignment = 0
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=1303337746]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_pressed_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_hover_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.88235295, 0.68235296, 0.6431373, 1)
 theme_override_fonts/font = ExtResource("1_n87rw")
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxEmpty_kukqi")

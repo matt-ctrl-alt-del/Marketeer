@@ -13,6 +13,7 @@ func _input(event: InputEvent) -> void:
 		else:
 			visible = true 
 			get_tree().paused = true
+			
 
 func _on_resume_pressed() -> void:
 	visible = false

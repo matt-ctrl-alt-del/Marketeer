@@ -42,10 +42,14 @@ func frame_animation() -> String:
 			$Camera2D.zoom = Vector2.ONE * 4.0
 			$Camera2D.drag_horizontal_enabled = false
 			$Camera2D.drag_vertical_enabled = false
+			$Camera2D.limit_top = -1000000000
+			$Camera2D.limit_bottom = 1000000000
 			return "crouch_walk"
 		$Camera2D.zoom = Vector2.ONE * 3.0
 		$Camera2D.drag_horizontal_enabled = true
 		$Camera2D.drag_vertical_enabled = true
+		$Camera2D.limit_top = -1000000000
+		$Camera2D.limit_bottom = 1000000000
 		return "walk"
 		
 	if Input.is_action_pressed("move_down"):
@@ -53,9 +57,11 @@ func frame_animation() -> String:
 	return "walk"
 
 func respawn():
+	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().paused = true
+	$Camera2D.screen_shake(0.0, 0.0)
 	$AnimatedSprite2D.play("die")
-	$Camera2D.global_position = self.global_position + Vector2(0,50)
+	$Camera2D.global_position = self.global_position 
 	$Camera2D.limit_top = -1000000000
 	$Camera2D.limit_bottom = 1000000000
 	await get_tree().create_timer(1.0).timeout
@@ -68,7 +74,36 @@ func respawn():
 		await death_screen.show_death_screen()
 	get_tree().paused = false
 	$Camera2D.zoom = Vector2.ONE * 3
-	self.global_position = Vector2(-17.0,-45.0)
+	self.global_position = Vector2(-580.0,34.0)
 	$Camera2D.limit_top = 0
 	$Camera2D.limit_bottom = 0
 	get_tree().call_group("chase_enemies", "reset_enemy")
+	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
+	play_intro_cutscene(Vector2(-1011.0,-80.0))
+
+func play_intro_cutscene(enemy_position: Vector2) -> void:
+	$Node2D/NeedRunLabel.hide()
+	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	$Camera2D.global_position = Vector2(-580.0,34.0)
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 2.0
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 1.0
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.global_position = enemy_position
+	$Camera2D.screen_shake(30.0, 8.0)
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = global_position
+	$Camera2D.screen_shake(50.0, 500.0)
+	$Camera2D.zoom = Vector2.ONE * 2.0
+	await get_tree().create_timer(0.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 3.0
+	await get_tree().create_timer(0.5).timeout
+	get_tree().paused = false
+	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
+	$Node2D/NeedRunLabel.show()
+	await get_tree().create_timer(12.0).timeout
+	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Phew![/shake]"
+	await get_tree().create_timer(3.0).timeout
+	$Node2D/NeedRunLabel.hide()

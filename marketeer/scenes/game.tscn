@@ -36,7 +36,7 @@ mouse_filter = 2
 layer = 5
 
 [node name="player" parent="." unique_id=69388051 instance=ExtResource("4_lbhrr")]
-position = Vector2(-17, -45)
+position = Vector2(-580, 34)
 collision_layer = 3
 collision_mask = 3
 
@@ -54,7 +54,7 @@ shape = SubResource("WorldBoundaryShape2D_662ny")
 
 [node name="enemy" parent="." unique_id=808193095 instance=ExtResource("8_gee14")]
 z_index = -1
-position = Vector2(-351, -80)
+position = Vector2(-1011, -80)
 scale = Vector2(2, 2)
 
 [connection signal="body_entered" from="Killzones/Killzone_WorldBoundary" to="." method="_on_killzone_world_boundary_body_entered"]
