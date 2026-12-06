@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://6kkjboptess1" path="res://scenes/enemy.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://bphw34xy57yt3" path="res://scenes/crate.tscn" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://co84r752h3lum" path="res://scenes/mineral.tscn" id="10_vtaks"]
+[ext_resource type="Texture2D" uid="uid://bwycrctrbgrn8" path="res://sprites/save_flag-Sheet.png" id="12_dinhu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_005ff"]
 size = Vector2(9, 20)
@@ -19,6 +20,48 @@ size = Vector2(9, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
 size = Vector2(349.5, 65)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hui80"]
+size = Vector2(1070, 348)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rysoc"]
+size = Vector2(29.666687, 31.000004)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvuet"]
+atlas = ExtResource("12_dinhu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
+atlas = ExtResource("12_dinhu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
+atlas = ExtResource("12_dinhu")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca42v"]
+atlas = ExtResource("12_dinhu")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_662ny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvuet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trtic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir15t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca42v")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="game" type="Node2D" unique_id=1285888963]
 script = ExtResource("1_uwrxv")
@@ -48,7 +91,7 @@ layer = 5
 
 [node name="player" parent="." unique_id=69388051 instance=ExtResource("4_lbhrr")]
 z_index = 3
-position = Vector2(1358, -132)
+position = Vector2(-580, 34)
 collision_layer = 7
 
 [node name="Crate_Detector" type="Area2D" parent="player" unique_id=544222109]
@@ -76,21 +119,36 @@ z_index = -1
 position = Vector2(-1011, -80)
 scale = Vector2(2, 2)
 
-[node name="LabelAreas" type="Node2D" parent="." unique_id=646346441]
+[node name="Areas" type="Node2D" parent="." unique_id=646346441]
 
-[node name="MyShipLabelArea" type="Area2D" parent="LabelAreas" unique_id=2110495225]
+[node name="MyShipLabelArea" type="Area2D" parent="Areas" unique_id=2110495225]
 position = Vector2(1895, -61)
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LabelAreas/MyShipLabelArea" unique_id=2021551033]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/MyShipLabelArea" unique_id=2021551033]
 position = Vector2(8.25, -22.5)
 shape = SubResource("RectangleShape2D_662ny")
+
+[node name="ZoomOutArea" type="Area2D" parent="Areas" unique_id=1981255276]
+position = Vector2(4312, -427)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Areas/ZoomOutArea" unique_id=799411884]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_hui80")
 
 [node name="Crates" type="Node2D" parent="." unique_id=1184468643]
 
 [node name="crate1" parent="Crates" unique_id=1739495182 groups=["Crate"] instance=ExtResource("9_0tnpc")]
 position = Vector2(2194, -86)
+
+[node name="crate2" parent="Crates" unique_id=1871007807 groups=["Crate"] instance=ExtResource("9_0tnpc")]
+position = Vector2(3184, -59)
+
+[node name="crate3" parent="Crates" unique_id=95232373 groups=["Crate"] instance=ExtResource("9_0tnpc")]
+position = Vector2(5201, -46)
 
 [node name="Minerals" type="Node2D" parent="." unique_id=1259741877]
 
@@ -98,8 +156,47 @@ position = Vector2(2194, -86)
 z_index = -1
 position = Vector2(2355, -68)
 
+[node name="Mineral2" parent="Minerals" unique_id=2043521201 instance=ExtResource("10_vtaks")]
+z_index = -1
+position = Vector2(3416, -53)
+
+[node name="Mineral3" parent="Minerals" unique_id=1368674345 instance=ExtResource("10_vtaks")]
+z_index = -1
+position = Vector2(2712, -485)
+
+[node name="Mineral4" parent="Minerals" unique_id=552900271 instance=ExtResource("10_vtaks")]
+z_index = -1
+position = Vector2(3666, -565)
+
+[node name="Mineral5" parent="Minerals" unique_id=882894704 instance=ExtResource("10_vtaks")]
+z_index = -1
+position = Vector2(5349, -21)
+
+[node name="Flag" type="Area2D" parent="." unique_id=1957481721]
+z_index = -1
+position = Vector2(5413, -59)
+scale = Vector2(3, 3)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flag" unique_id=753863680]
+position = Vector2(-0.833374, -1.166666)
+shape = SubResource("RectangleShape2D_rysoc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Flag" unique_id=1292900040]
+sprite_frames = SubResource("SpriteFrames_662ny")
+autoplay = "default"
+frame_progress = 0.49609092
+
 [connection signal="body_entered" from="player/Crate_Detector" to="." method="_on_crate_detector_body_entered"]
 [connection signal="body_exited" from="player/Crate_Detector" to="." method="_on_crate_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/Killzone_WorldBoundary" to="." method="_on_killzone_world_boundary_body_entered"]
-[connection signal="body_entered" from="LabelAreas/MyShipLabelArea" to="." method="_on_my_ship_label_area_body_entered"]
-[connection signal="body_entered" from="Minerals/Mineral1" to="." method="_on_mineral_body_entered"]
+[connection signal="body_entered" from="Areas/MyShipLabelArea" to="." method="_on_my_ship_label_area_body_entered"]
+[connection signal="body_entered" from="Areas/ZoomOutArea" to="." method="_on_zoom_out_area_body_entered"]
+[connection signal="body_exited" from="Areas/ZoomOutArea" to="." method="_on_zoom_out_area_body_exited"]
+[connection signal="body_entered" from="Minerals/Mineral1" to="." method="_on_mineral_1_body_entered"]
+[connection signal="body_entered" from="Minerals/Mineral2" to="." method="_on_mineral_2_body_entered"]
+[connection signal="body_entered" from="Minerals/Mineral3" to="." method="_on_mineral_3_body_entered"]
+[connection signal="body_entered" from="Minerals/Mineral4" to="." method="_on_mineral_4_body_entered"]
+[connection signal="body_entered" from="Minerals/Mineral5" to="." method="_on_mineral_5_body_entered"]
+[connection signal="body_entered" from="Flag" to="." method="_on_flag_body_entered"]

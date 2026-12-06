@@ -4,6 +4,8 @@ var gravity := 18.5
 var jump_height := -360.0
 
 var show_ship_cutscene := false
+var in_zoom_area := false
+var show_end_cutscene := false
 
 func _ready() -> void:
 	pass
@@ -32,26 +34,29 @@ func frame_animation() -> String:
 		$AnimatedSprite2D.flip_h = velocity.x < 0
 		
 	if !is_on_floor() and velocity.y < 0:
-		$Camera2D.zoom = Vector2.ONE * 2.8
-		$Camera2D.drag_horizontal_enabled = false
-		$Camera2D.drag_vertical_enabled = false
-		return "jump"
+		if not in_zoom_area:
+			$Camera2D.zoom = Vector2.ONE * 2.8
+			$Camera2D.drag_horizontal_enabled = false
+			$Camera2D.drag_vertical_enabled = false
+			return "jump"
 		
 	if is_moving:
 		if Input.is_action_pressed("sprint"):
 			return "walk"
 		if Input.is_action_pressed("move_down"):
-			$Camera2D.zoom = Vector2.ONE * 4.0
-			$Camera2D.drag_horizontal_enabled = false
-			$Camera2D.drag_vertical_enabled = false
+			if not in_zoom_area:
+				$Camera2D.zoom = Vector2.ONE * 4.0
+				$Camera2D.drag_horizontal_enabled = false
+				$Camera2D.drag_vertical_enabled = false
+				$Camera2D.limit_top = -1000000000
+				$Camera2D.limit_bottom = 1000000000
+			return "crouch_walk"
+		if not in_zoom_area:
+			$Camera2D.zoom = Vector2.ONE * 3.0
+			$Camera2D.drag_horizontal_enabled = true
+			$Camera2D.drag_vertical_enabled = true
 			$Camera2D.limit_top = -1000000000
 			$Camera2D.limit_bottom = 1000000000
-			return "crouch_walk"
-		$Camera2D.zoom = Vector2.ONE * 3.0
-		$Camera2D.drag_horizontal_enabled = true
-		$Camera2D.drag_vertical_enabled = true
-		$Camera2D.limit_top = -1000000000
-		$Camera2D.limit_bottom = 1000000000
 		return "walk"
 		
 	if Input.is_action_pressed("move_down"):
@@ -77,8 +82,6 @@ func respawn():
 	get_tree().paused = false
 	$Camera2D.zoom = Vector2.ONE * 3
 	self.global_position = Vector2(-580.0,34.0)
-	$Camera2D.limit_top = 0
-	$Camera2D.limit_bottom = 0
 	get_tree().call_group("chase_enemies", "reset_enemy")
 	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
 	play_intro_cutscene(Vector2(-1011.0,-80.0))
@@ -115,14 +118,14 @@ func ship_cutscene() -> void:
 		$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
 		await get_tree().create_timer(1.0).timeout
 		get_tree().paused = true
+		$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]That was my ship![/shake]"
+		$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-20)
 		$Node2D/NeedRunLabel.show()
 		$Camera2D.zoom = Vector2.ONE * 2.0
 		await get_tree().create_timer(1.5).timeout
 		$Camera2D.zoom = Vector2.ONE * 1.0
 		await get_tree().create_timer(1.5).timeout
 		$Camera2D.zoom = Vector2.ONE * 3.0
-		$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-20)
-		$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]That was my ship![/shake]"
 		await get_tree().create_timer(2.0).timeout
 		$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-40)
 		$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Now I need to collect minerals![/shake]"
@@ -131,3 +134,27 @@ func ship_cutscene() -> void:
 		get_tree().paused = false
 		$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
 		show_ship_cutscene = true
+
+func play_end_cutscene():
+	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	$Camera2D.zoom = Vector2.ONE * 2.0
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 1.0
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = Vector2(4280,-400)
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = Vector2(3430,-350)
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = Vector2(2330,-75)
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = Vector2(850,30)
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.global_position = $".".global_position
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 2.0
+	await get_tree().create_timer(2.0).timeout
+	$Camera2D.zoom = Vector2.ONE * 3.0
+	await get_tree().create_timer(5.0).timeout
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")

@@ -208,10 +208,7 @@ drag_right_margin = 0.5
 script = ExtResource("3_dqkch")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=229804430]
-visible = false
-modulate = Color(0.9764706, 1, 0, 1)
 z_index = -1
-emitting = false
 texture = ExtResource("3_qhqgy")
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_662ny")
