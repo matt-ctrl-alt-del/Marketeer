@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dajr5ly2tuuey"]
+
+[ext_resource type="Script" uid="uid://cpyslufw8me3o" path="res://scripts/pause_menu.gd" id="1_myx47"]
+[ext_resource type="FontFile" uid="uid://crjug5moc3llt" path="res://resources/Super Stranger.ttf" id="1_n87rw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uahpa"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_n87rw"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_myx47"]
+content_margin_left = 10.0
+vertical = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kukqi"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_5d2l8"]
+content_margin_left = 5.0
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7l7mv"]
+content_margin_left = 10.0
+vertical = true
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1784663924]
+process_mode = 3
+script = ExtResource("1_myx47")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1382906287]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2627451, 0.2627451, 0.2627451, 0.6862745)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=341353243]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -83.0
+offset_right = 248.0
+offset_bottom = 83.0
+grow_vertical = 2
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1674070053]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_uahpa")
+theme_override_styles/pressed = SubResource("StyleBoxLine_n87rw")
+theme_override_styles/hover = SubResource("StyleBoxLine_myx47")
+text = "Resume"
+alignment = 0
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1303337746]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_n87rw")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxLine_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxLine_7l7mv")
+text = "Quit
+"
+alignment = 0
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -1,31 +1,73 @@
 [gd_scene format=3 uid="uid://bmxrh18ympfls"]
 
-[ext_resource type="Texture2D" uid="uid://bu3xlansf2vrp" path="res://sprites/ui/icon_arrow_left.png" id="1_5kb70"]
 [ext_resource type="Texture2D" uid="uid://dsod5us6fqjmn" path="res://sprites/ui/icon_arrow_right.png" id="2_07070"]
 [ext_resource type="Texture2D" uid="uid://c7cb7q0jcaob6" path="res://sprites/ui/icon_jump.png" id="3_wdb06"]
 [ext_resource type="Texture2D" uid="uid://b4e52hvx17iql" path="res://sprites/ui/icon_crouch.png" id="4_07070"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5kb70"]
+load_path = "res://.godot/imported/icon_arrow_left.png-6f13a8a924d75c31e9a4db657669a445.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_07070"]
+load_path = "res://.godot/imported/icon_arrow_left.png-6f13a8a924d75c31e9a4db657669a445.ctex"
+
+[sub_resource type="Gradient" id="Gradient_5kb70"]
+offsets = PackedFloat32Array(0.15662651, 0.6325301)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_662ny"]
+gradient = SubResource("Gradient_5kb70")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Touch_Conrols" type="CanvasLayer" unique_id=543413997]
 
 [node name="Left" type="TouchScreenButton" parent="." unique_id=843334886]
+self_modulate = Color(0, 0, 0, 1)
 position = Vector2(100, 500)
-texture_normal = ExtResource("1_5kb70")
-texture_pressed = ExtResource("1_5kb70")
+texture_normal = SubResource("CompressedTexture2D_5kb70")
+texture_pressed = SubResource("CompressedTexture2D_07070")
 action = "move_left"
 
+[node name="Sprite2D" type="Sprite2D" parent="Left" unique_id=52302580]
+show_behind_parent = true
+position = Vector2(24, 22)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("GradientTexture2D_662ny")
+
 [node name="Right" type="TouchScreenButton" parent="." unique_id=362378420]
+self_modulate = Color(0, 0, 0, 1)
 position = Vector2(200, 500)
 texture_normal = ExtResource("2_07070")
 texture_pressed = ExtResource("2_07070")
 action = "move_right"
 
+[node name="Sprite2D2" type="Sprite2D" parent="Right" unique_id=492765708]
+show_behind_parent = true
+position = Vector2(21.999985, 24)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("GradientTexture2D_662ny")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Right" unique_id=704575764]
+show_behind_parent = true
+position = Vector2(694, 27)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("GradientTexture2D_662ny")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Right" unique_id=811732395]
+show_behind_parent = true
+position = Vector2(825, 27)
+scale = Vector2(1.4, 1.4)
+texture = SubResource("GradientTexture2D_662ny")
+
 [node name="Jump" type="TouchScreenButton" parent="." unique_id=1996161336]
+self_modulate = Color(0, 0, 0, 1)
 position = Vector2(1000, 500)
 texture_normal = ExtResource("3_wdb06")
 texture_pressed = ExtResource("3_wdb06")
 action = "jump"
 
 [node name="Crouch" type="TouchScreenButton" parent="." unique_id=970435471]
+self_modulate = Color(0, 0, 0, 1)
 position = Vector2(870, 505)
 texture_normal = ExtResource("4_07070")
 texture_pressed = ExtResource("4_07070")

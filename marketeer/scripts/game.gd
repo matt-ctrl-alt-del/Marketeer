@@ -1,10 +1,11 @@
 extends Node2D
 
 func _ready() -> void:
-	$CanvasLayer/Fade_transition.show()
-	$CanvasLayer/Fade_transition/AnimationPLayer.play("fade_out")
-	await $CanvasLayer/Fade_transition/AnimationPlayer.animation_finished
-	$CanvasLayer/Fade_transition.hide()
+	$player/Camera2D.position = Vector2(-17,-45)
 
 func _process(delta: float) -> void:
 	pass
+
+func _on_killzone_world_boundary_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		body.respawn()
