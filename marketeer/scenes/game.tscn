@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://cwt87hgox7x4j" path="res://scenes/player.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://cbkq8syxxuomw" path="res://scenes/death_screen.tscn" id="4_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://1dhc38q0djkq" path="res://scenes/map.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://bs1cy06hn0dn3" path="res://scenes/tracker.tscn" id="5_kvpfn"]
 [ext_resource type="PackedScene" uid="uid://6kkjboptess1" path="res://scenes/enemy.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://bphw34xy57yt3" path="res://scenes/crate.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://co84r752h3lum" path="res://scenes/mineral.tscn" id="10_vtaks"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_005ff"]
 size = Vector2(9, 20)
@@ -32,6 +34,8 @@ layer = 2
 [node name="Died_Screen" parent="CanvasLayer" unique_id=691200906 groups=["death_screen"] instance=ExtResource("4_u5sy4")]
 layer = 3
 
+[node name="Tracker" parent="CanvasLayer" unique_id=316483803 instance=ExtResource("5_kvpfn")]
+
 [node name="Control_Touch_Controls" type="Control" parent="." unique_id=1114918435]
 layout_mode = 3
 anchors_preset = 0
@@ -45,7 +49,7 @@ layer = 5
 [node name="player" parent="." unique_id=69388051 instance=ExtResource("4_lbhrr")]
 z_index = 3
 position = Vector2(1358, -132)
-collision_layer = 3
+collision_layer = 7
 
 [node name="Crate_Detector" type="Area2D" parent="player" unique_id=544222109]
 collision_layer = 3
@@ -88,7 +92,14 @@ shape = SubResource("RectangleShape2D_662ny")
 [node name="crate1" parent="Crates" unique_id=1739495182 groups=["Crate"] instance=ExtResource("9_0tnpc")]
 position = Vector2(2194, -86)
 
+[node name="Minerals" type="Node2D" parent="." unique_id=1259741877]
+
+[node name="Mineral1" parent="Minerals" unique_id=501659606 instance=ExtResource("10_vtaks")]
+z_index = -1
+position = Vector2(2355, -68)
+
 [connection signal="body_entered" from="player/Crate_Detector" to="." method="_on_crate_detector_body_entered"]
 [connection signal="body_exited" from="player/Crate_Detector" to="." method="_on_crate_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/Killzone_WorldBoundary" to="." method="_on_killzone_world_boundary_body_entered"]
 [connection signal="body_entered" from="LabelAreas/MyShipLabelArea" to="." method="_on_my_ship_label_area_body_entered"]
+[connection signal="body_entered" from="Minerals/Mineral1" to="." method="_on_mineral_body_entered"]

@@ -3,6 +3,8 @@ extends CharacterBody2D
 var gravity := 18.5
 var jump_height := -360.0
 
+var show_ship_cutscene := false
+
 func _ready() -> void:
 	pass
 
@@ -109,14 +111,23 @@ func play_intro_cutscene(enemy_position: Vector2) -> void:
 	$Node2D/NeedRunLabel.hide()
 
 func ship_cutscene() -> void:
-	$Node2D/NeedRunLabel.show()
-	$Camera2D.zoom = Vector2.ONE * 2.0
-	await get_tree().create_timer(1.5).timeout
-	$Camera2D.zoom = Vector2.ONE * 1.0
-	await get_tree().create_timer(1.5).timeout
-	$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-20)
-	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]That was my ship![/shake]"
-	await get_tree().create_timer(2.0).timeout
-	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Now I need to collect gold![/shake]"
-	await get_tree().create_timer(2.0).timeout
-	$Node2D/NeedRunLabel.hide()
+	if show_ship_cutscene == false:
+		$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+		await get_tree().create_timer(1.0).timeout
+		get_tree().paused = true
+		$Node2D/NeedRunLabel.show()
+		$Camera2D.zoom = Vector2.ONE * 2.0
+		await get_tree().create_timer(1.5).timeout
+		$Camera2D.zoom = Vector2.ONE * 1.0
+		await get_tree().create_timer(1.5).timeout
+		$Camera2D.zoom = Vector2.ONE * 3.0
+		$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-20)
+		$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]That was my ship![/shake]"
+		await get_tree().create_timer(2.0).timeout
+		$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-40)
+		$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Now I need to collect minerals![/shake]"
+		await get_tree().create_timer(2.0).timeout
+		$Node2D/NeedRunLabel.hide()
+		get_tree().paused = false
+		$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
+		show_ship_cutscene = true
