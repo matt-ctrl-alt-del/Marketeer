@@ -4,7 +4,7 @@ var gravity := 18.5
 var jump_height := -360.0
 
 func _ready() -> void:
-	pass # add particles emitting here
+	pass
 
 func _physics_process(delta: float) -> void:
 	var input_x: float = Input.get_axis("move_left", "move_right")
@@ -106,4 +106,17 @@ func play_intro_cutscene(enemy_position: Vector2) -> void:
 	await get_tree().create_timer(12.0).timeout
 	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Phew![/shake]"
 	await get_tree().create_timer(3.0).timeout
+	$Node2D/NeedRunLabel.hide()
+
+func ship_cutscene() -> void:
+	$Node2D/NeedRunLabel.show()
+	$Camera2D.zoom = Vector2.ONE * 2.0
+	await get_tree().create_timer(1.5).timeout
+	$Camera2D.zoom = Vector2.ONE * 1.0
+	await get_tree().create_timer(1.5).timeout
+	$Node2D/NeedRunLabel.global_position = global_position + Vector2(0,-20)
+	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]That was my ship![/shake]"
+	await get_tree().create_timer(2.0).timeout
+	$Node2D/NeedRunLabel.text = "[shake rate=20.0 level=5]Now I need to collect gold![/shake]"
+	await get_tree().create_timer(2.0).timeout
 	$Node2D/NeedRunLabel.hide()

@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://6kkjboptess1"]
 
-[ext_resource type="Texture2D" uid="uid://c0jcfjes8er1q" path="res://resources/icon.svg" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://bxc75bgnc2vpn" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://c2fv1dqewioci" path="res://sprites/ball.png" id="2_md0e3"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_662ny"]
-size = Vector2(127, 127)
+[sub_resource type="CircleShape2D" id="CircleShape2D_gldc4"]
+radius = 64.594894
 
 [node name="enemy" type="Area2D" unique_id=701199421]
 script = ExtResource("1_md0e3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=136480857]
-texture = ExtResource("1_7p1mj")
+scale = Vector2(2, 2)
+texture = ExtResource("2_md0e3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=359978873]
 position = Vector2(-0.5, -0.5)
-shape = SubResource("RectangleShape2D_662ny")
+shape = SubResource("CircleShape2D_gldc4")

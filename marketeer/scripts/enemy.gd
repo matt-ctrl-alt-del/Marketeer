@@ -2,7 +2,7 @@ extends Area2D
 
 @export var speed := 100.0
 @export var start_delay := 5.0
-@export var stop_position_x := 700.0
+@export var stop_position_x := 850.0
 var start_position: Vector2
 var can_move := false
 
