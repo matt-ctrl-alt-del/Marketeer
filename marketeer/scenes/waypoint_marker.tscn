@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://vh1q5nbol70o"]
+
+[ext_resource type="Script" uid="uid://r5kuwtqfb2vg" path="res://scripts/waypoint_marker.gd" id="1_ov4de"]
+
+[node name="Waypoint_Marker" type="Sprite2D" unique_id=1039321561]
+script = ExtResource("1_ov4de")
+screen_margin = null
+on_screen_offset = null
+smoothing_speed = null

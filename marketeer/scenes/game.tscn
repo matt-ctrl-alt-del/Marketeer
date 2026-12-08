@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bphw34xy57yt3" path="res://scenes/crate.tscn" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://co84r752h3lum" path="res://scenes/mineral.tscn" id="10_vtaks"]
 [ext_resource type="Texture2D" uid="uid://bwycrctrbgrn8" path="res://sprites/save_flag-Sheet.png" id="12_dinhu"]
+[ext_resource type="PackedScene" uid="uid://vh1q5nbol70o" path="res://scenes/waypoint_marker.tscn" id="12_kvuet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_005ff"]
 size = Vector2(9, 20)
@@ -156,21 +157,31 @@ position = Vector2(5201, -46)
 z_index = -1
 position = Vector2(2355, -68)
 
+[node name="Waypoint_Marker" parent="Minerals/Mineral1" unique_id=1039321561 instance=ExtResource("12_kvuet")]
+
 [node name="Mineral2" parent="Minerals" unique_id=2043521201 instance=ExtResource("10_vtaks")]
 z_index = -1
 position = Vector2(3416, -53)
+
+[node name="Waypoint_Marker" parent="Minerals/Mineral2" unique_id=1154382963 instance=ExtResource("12_kvuet")]
 
 [node name="Mineral3" parent="Minerals" unique_id=1368674345 instance=ExtResource("10_vtaks")]
 z_index = -1
 position = Vector2(2712, -485)
 
+[node name="Waypoint_Marker" parent="Minerals/Mineral3" unique_id=433420614 instance=ExtResource("12_kvuet")]
+
 [node name="Mineral4" parent="Minerals" unique_id=552900271 instance=ExtResource("10_vtaks")]
 z_index = -1
 position = Vector2(3666, -565)
 
+[node name="Waypoint_Marker" parent="Minerals/Mineral4" unique_id=1156195530 instance=ExtResource("12_kvuet")]
+
 [node name="Mineral5" parent="Minerals" unique_id=882894704 instance=ExtResource("10_vtaks")]
 z_index = -1
 position = Vector2(5349, -21)
+
+[node name="Waypoint_Marker" parent="Minerals/Mineral5" unique_id=1926234046 instance=ExtResource("12_kvuet")]
 
 [node name="Flag" type="Area2D" parent="." unique_id=1957481721]
 z_index = -1

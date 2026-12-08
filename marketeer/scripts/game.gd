@@ -1,6 +1,11 @@
 extends Node2D
 
 var minerals_collected := 0
+var mineral1_collected := false
+var mineral2_collected := false
+var mineral3_collected := false
+var mineral4_collected := false
+var mineral5_collected := false
 
 func _ready() -> void:
 	modulate_tracker()
@@ -39,6 +44,8 @@ func _on_mineral_1_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 1.0
 		collect_mineral()
+		if mineral1_collected == false:
+			$Minerals/Mineral1/Waypoint_Marker.hide()
 		$Minerals/Mineral1.queue_free()
 
 func _on_zoom_out_area_body_entered(body: Node2D) -> void:
