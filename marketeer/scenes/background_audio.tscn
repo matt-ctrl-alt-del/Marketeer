@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dmpbkvaqvdvuy"]
+
+[ext_resource type="AudioStream" uid="uid://o5nun4m5ra4m" path="res://resources/marketeer_audio.wav" id="1_nbeep"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1672577761]
+stream = ExtResource("1_nbeep")
+autoplay = true

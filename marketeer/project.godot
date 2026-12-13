@@ -15,6 +15,10 @@ run/main_scene="uid://c7ugjleakfi4n"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://resources/icon.svg"
 
+[autoload]
+
+BackgroundAudio="*uid://dmpbkvaqvdvuy"
+
 [display]
 
 window/stretch/mode="canvas_items"
