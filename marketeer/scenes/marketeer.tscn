@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bicqgxfppub45"]
+
+[ext_resource type="Texture2D" uid="uid://bbap48l6p8hli" path="res://sprites/npc/npc-Sheet.png" id="1_btuoe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mbup"]
+size = Vector2(92, 56)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_st74a"]
+atlas = ExtResource("1_btuoe")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alm8c"]
+atlas = ExtResource("1_btuoe")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oun05"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_st74a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alm8c")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="marketeer" type="Area2D" unique_id=393358839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1657919352]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_3mbup")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1545469871]
+sprite_frames = SubResource("SpriteFrames_oun05")
+autoplay = "default"

@@ -106,3 +106,11 @@ func _on_mineral_5_body_entered(body: Node2D) -> void:
 		$CanvasLayer/Tracker/HBoxContainer/Mineral5.modulate.a = 1.0
 		collect_mineral()
 		$Minerals/Mineral5.queue_free() 
+
+func _on_marketeer_body_entered(body: Node2D) -> void:
+	$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 0.25
+	$CanvasLayer/Tracker/HBoxContainer/Mineral2.modulate.a = 0.25
+	$CanvasLayer/Tracker/HBoxContainer/Mineral3.modulate.a = 0.25
+	$CanvasLayer/Tracker/HBoxContainer/Mineral4.modulate.a = 0.25
+	$CanvasLayer/Tracker/HBoxContainer/Mineral5.modulate.a = 0.25
+	minerals_collected = 0

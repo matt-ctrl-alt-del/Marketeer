@@ -8,11 +8,14 @@
 [ext_resource type="PackedScene" uid="uid://cbkq8syxxuomw" path="res://scenes/death_screen.tscn" id="4_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://1dhc38q0djkq" path="res://scenes/map.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://bs1cy06hn0dn3" path="res://scenes/tracker.tscn" id="5_kvpfn"]
+[ext_resource type="Script" uid="uid://mhplea22etcu" path="res://scripts/sub_viewport.gd" id="6_trtic"]
 [ext_resource type="PackedScene" uid="uid://6kkjboptess1" path="res://scenes/enemy.tscn" id="8_gee14"]
 [ext_resource type="PackedScene" uid="uid://bphw34xy57yt3" path="res://scenes/crate.tscn" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://co84r752h3lum" path="res://scenes/mineral.tscn" id="10_vtaks"]
 [ext_resource type="Texture2D" uid="uid://bwycrctrbgrn8" path="res://sprites/save_flag-Sheet.png" id="12_dinhu"]
 [ext_resource type="PackedScene" uid="uid://vh1q5nbol70o" path="res://scenes/waypoint_marker.tscn" id="12_kvuet"]
+[ext_resource type="PackedScene" uid="uid://cfatf4c5cvhfm" path="res://scenes/wind_area.tscn" id="15_ir15t"]
+[ext_resource type="PackedScene" uid="uid://bicqgxfppub45" path="res://scenes/marketeer.tscn" id="17_rysoc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_005ff"]
 size = Vector2(9, 20)
@@ -64,6 +67,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ca42v"]
+size = Vector2(16, 28)
+
 [node name="game" type="Node2D" unique_id=1285888963]
 script = ExtResource("1_uwrxv")
 
@@ -80,6 +86,21 @@ layer = 3
 
 [node name="Tracker" parent="CanvasLayer" unique_id=316483803 instance=ExtResource("5_kvpfn")]
 
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=891371390]
+offset_left = 922.0
+offset_top = 27.0
+offset_right = 1434.0
+offset_bottom = 539.0
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=455602385]
+handle_input_locally = false
+size = Vector2i(200, 100)
+render_target_update_mode = 4
+script = ExtResource("6_trtic")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=14278852]
+zoom = Vector2(0.5, 0.5)
+
 [node name="Control_Touch_Controls" type="Control" parent="." unique_id=1114918435]
 layout_mode = 3
 anchors_preset = 0
@@ -92,7 +113,7 @@ layer = 5
 
 [node name="player" parent="." unique_id=69388051 instance=ExtResource("4_lbhrr")]
 z_index = 3
-position = Vector2(-580, 34)
+position = Vector2(6178, -46)
 collision_layer = 7
 
 [node name="Crate_Detector" type="Area2D" parent="player" unique_id=544222109]
@@ -151,6 +172,9 @@ position = Vector2(3184, -59)
 [node name="crate3" parent="Crates" unique_id=95232373 groups=["Crate"] instance=ExtResource("9_0tnpc")]
 position = Vector2(5201, -46)
 
+[node name="crate4" parent="Crates" unique_id=1181837483 groups=["Crate"] instance=ExtResource("9_0tnpc")]
+position = Vector2(7006, -40)
+
 [node name="Minerals" type="Node2D" parent="." unique_id=1259741877]
 
 [node name="Mineral1" parent="Minerals" unique_id=501659606 instance=ExtResource("10_vtaks")]
@@ -199,6 +223,32 @@ sprite_frames = SubResource("SpriteFrames_662ny")
 autoplay = "default"
 frame_progress = 0.49609092
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=155578867]
+visible = false
+color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+
+[node name="WindArea" type="Node2D" parent="." unique_id=845464933]
+
+[node name="WindArea" parent="WindArea" unique_id=175867877 instance=ExtResource("15_ir15t")]
+position = Vector2(6259, -24)
+speed = Vector2(0, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindArea/WindArea" unique_id=907650273]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_ca42v")
+
+[node name="WindArea2" parent="WindArea" unique_id=978638187 instance=ExtResource("15_ir15t")]
+position = Vector2(7671, -136)
+speed = Vector2(0, -200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindArea/WindArea2" unique_id=668198048]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_ca42v")
+
+[node name="marketeer" parent="." unique_id=393358839 instance=ExtResource("17_rysoc")]
+position = Vector2(5805, -55.999996)
+scale = Vector2(1.25, 1.25)
+
 [connection signal="body_entered" from="player/Crate_Detector" to="." method="_on_crate_detector_body_entered"]
 [connection signal="body_exited" from="player/Crate_Detector" to="." method="_on_crate_detector_body_exited"]
 [connection signal="body_entered" from="Killzones/Killzone_WorldBoundary" to="." method="_on_killzone_world_boundary_body_entered"]
@@ -211,3 +261,4 @@ frame_progress = 0.49609092
 [connection signal="body_entered" from="Minerals/Mineral4" to="." method="_on_mineral_4_body_entered"]
 [connection signal="body_entered" from="Minerals/Mineral5" to="." method="_on_mineral_5_body_entered"]
 [connection signal="body_entered" from="Flag" to="." method="_on_flag_body_entered"]
+[connection signal="body_entered" from="marketeer" to="." method="_on_marketeer_body_entered"]
