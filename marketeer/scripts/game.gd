@@ -108,6 +108,12 @@ func _on_mineral_5_body_entered(body: Node2D) -> void:
 		$Minerals/Mineral5.queue_free() 
 
 func _on_marketeer_body_entered(body: Node2D) -> void:
+	$Minerals/Mineral1/Waypoint_Marker.hide()
+	$Minerals/Mineral2/Waypoint_Marker.hide()
+	$Minerals/Mineral3/Waypoint_Marker.hide()
+	$Minerals/Mineral4/Waypoint_Marker.hide()
+	$Minerals/Mineral5/Waypoint_Marker.hide()
+	$marketeer/Waypoint_Marker.hide()
 	$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 0.25
 	$CanvasLayer/Tracker/HBoxContainer/Mineral2.modulate.a = 0.25
 	$CanvasLayer/Tracker/HBoxContainer/Mineral3.modulate.a = 0.25

@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlgqw"]
 size = Vector2(46, 14)
 
-[node name="platform" type="StaticBody2D" unique_id=297294290]
+[node name="platform" type="AnimatableBody2D" unique_id=950139469]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=926350327]
 shape = SubResource("RectangleShape2D_nlgqw")
