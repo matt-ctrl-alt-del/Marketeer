@@ -6,6 +6,9 @@ Marketeer is a platformer where as a stranded fisherman you harvest minerals ins
 <h3> Context: </h3>
 Here I plan to make a platformer with obstacles and projectiles. So I laid the groundwork on week 1 with features I have learned across my past games. For week 2 on working on it I plan to add enemies which shoot, or other stuff I have no idea in implementing. Overall my goal for this game is to learn to manipulate ui and learn projectiles, and I believe I have achieved the former during week 1 where I experimented with the Camera2D by creating cutscenes.
 
+<h3> Week 2 Update: </h3>
+I got busy because of school and failed to accomplish plans such as ui manipulation and projectiles. I am a bit disappointed with not learning to do so. Therefore I pivoted to mixing everything I learned throughout my games, and it turned out to be a bit messy and subpar. However I will treat this as a learning opportunity and I still learned lots of new stuff such as using the richtextlabel, and this being my second game playable on mobile, and having placeholder sprites I used for this game during the first week which will help me on the coming weeks. I also learned the boundaries of exploring the camera 2d such as fixing bugs on positioning and more. I also experimented with signals, I used signals significantly more this game compared to the last games. Overall I am glad to have finished Terra Week 8 and plan to make better games moving forward LOL.
+
 <h3> Controls: </h3>
 ESC - Pause, 
 A - Move left, 
