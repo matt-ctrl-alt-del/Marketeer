@@ -40,3 +40,6 @@ This game is a project for #terra (Week #7) @Hack Club!
 <img width="1135" height="637" alt="Screenshot From 2026-12-06 04-57-25" src="https://github.com/user-attachments/assets/674d1741-fdd0-4220-8c46-36e15b8bae68" />
 <img width="1135" height="637" alt="Screenshot From 2026-12-06 04-58-06" src="https://github.com/user-attachments/assets/0152b49a-e76e-43f2-8fcf-6a87ad56c23d" />
 <img width="1135" height="637" alt="Screenshot From 2026-12-06 05-02-06" src="https://github.com/user-attachments/assets/ba48cf3b-bbb5-445a-bda4-c041d8b6749b" />
+<img width="1085" height="597" alt="Screenshot From 2026-12-13 18-28-39" src="https://github.com/user-attachments/assets/4e3b8f4b-b358-4433-acaa-5ebbcb07514a" />
+<img width="1085" height="597" alt="Screenshot From 2026-12-13 18-29-10" src="https://github.com/user-attachments/assets/6ffb57ef-7ee3-44d6-877e-b3e0ad0baa02" />
+<img width="1920" height="1080" alt="Screenshot From 2026-12-13 18-29-16" src="https://github.com/user-attachments/assets/91ca00c6-876a-4b72-a7c5-7b8d9f13dd6f" />
