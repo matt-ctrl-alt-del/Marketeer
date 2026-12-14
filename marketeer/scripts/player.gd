@@ -8,6 +8,10 @@ var show_ship_cutscene := false
 var in_zoom_area := false
 var show_end_cutscene := false
 
+var checkpoint := false
+var end_cutscene_played := false
+var end2_cutscene_played := false
+
 func _ready() -> void:
 	pass
 
@@ -83,7 +87,10 @@ func respawn():
 		await death_screen.show_death_screen()
 	get_tree().paused = false
 	$Camera2D.zoom = Vector2.ONE * 3
-	self.global_position = Vector2(-580.0,34.0)
+	if checkpoint == false:
+		self.global_position = Vector2(-580.0,34.0)
+	if checkpoint == true:
+		self.global_position = Vector2(6394.0,-85.0)
 	get_tree().call_group("chase_enemies", "reset_enemy")
 	$Camera2D.process_mode = Node.PROCESS_MODE_INHERIT
 	play_intro_cutscene(Vector2(-1011.0,-80.0))
@@ -138,25 +145,40 @@ func ship_cutscene() -> void:
 		show_ship_cutscene = true
 
 func play_end_cutscene():
-	$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
-	get_tree().paused = true
-	$Camera2D.zoom = Vector2.ONE * 2.0
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 1.0
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.global_position = Vector2(4280,-400)
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.global_position = Vector2(3430,-350)
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.global_position = Vector2(2330,-75)
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.global_position = Vector2(850,30)
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.global_position = $".".global_position
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 2.0
-	await get_tree().create_timer(2.0).timeout
-	$Camera2D.zoom = Vector2.ONE * 3.0
-	await get_tree().create_timer(5.0).timeout
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	if end_cutscene_played == false:
+		$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+		get_tree().paused = true
+		$Camera2D.zoom = Vector2.ONE * 2.0
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 1.0
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.global_position = Vector2(4280,-400)
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.global_position = Vector2(3430,-350)
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.global_position = Vector2(2330,-75)
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.global_position = Vector2(850,30)
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.global_position = $".".global_position
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 2.0
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 3.0
+		await get_tree().create_timer(5.0).timeout
+		$Camera2D.global_position = $".".global_position
+		get_tree().paused = false
+	else:
+		return
+	
+func play_end2_cutscene():
+	if end2_cutscene_played == false:
+		$Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+		get_tree().paused = true
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 2.0
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 1.0
+		await get_tree().create_timer(2.0).timeout
+		$Camera2D.zoom = Vector2.ONE * 0.5
+		await get_tree().create_timer(2.0).timeout

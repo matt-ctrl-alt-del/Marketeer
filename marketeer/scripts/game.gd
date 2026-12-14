@@ -1,15 +1,14 @@
 extends Node2D
 
 var minerals_collected := 0
-var mineral1_collected := false
-var mineral2_collected := false
-var mineral3_collected := false
-var mineral4_collected := false
-var mineral5_collected := false
+
+var door_opened:= false
 
 func _ready() -> void:
 	modulate_tracker()
 	$player.play_intro_cutscene($enemy.global_position)
+	$Flags/Flag2/PointLight2D7.hide()
+	$Flags/Flag/PointLight2D8.hide()
 
 func modulate_tracker():
 	$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 0.25
@@ -44,8 +43,7 @@ func _on_mineral_1_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 1.0
 		collect_mineral()
-		if mineral1_collected == false:
-			$Minerals/Mineral1/Waypoint_Marker.hide()
+		$Minerals/Mineral1/Waypoint_Marker.hide()
 		$Minerals/Mineral1.queue_free()
 
 func _on_zoom_out_area_body_entered(body: Node2D) -> void:
@@ -82,41 +80,70 @@ func _on_zoom_out_area_body_exited(body: Node2D) -> void:
 
 func _on_flag_body_entered(body: Node2D) -> void:
 	$player.play_end_cutscene()
+	$Flags/Flag/PointLight2D8.show()
 
 func _on_mineral_2_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral2.modulate.a = 1.0
 		collect_mineral()
+		$Minerals/Mineral2/Waypoint_Marker.hide()
 		$Minerals/Mineral2.queue_free()
 
 func _on_mineral_3_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral3.modulate.a = 1.0
 		collect_mineral()
+		$Minerals/Mineral3/Waypoint_Marker.hide()
 		$Minerals/Mineral3.queue_free()
 
 func _on_mineral_4_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral4.modulate.a = 1.0
 		collect_mineral()
+		$Minerals/Mineral4/Waypoint_Marker.hide()
 		$Minerals/Mineral4.queue_free()
 
 func _on_mineral_5_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$CanvasLayer/Tracker/HBoxContainer/Mineral5.modulate.a = 1.0
 		collect_mineral()
+		$Minerals/Mineral5/Waypoint_Marker.hide()
 		$Minerals/Mineral5.queue_free() 
 
 func _on_marketeer_body_entered(body: Node2D) -> void:
-	$Minerals/Mineral1/Waypoint_Marker.hide()
-	$Minerals/Mineral2/Waypoint_Marker.hide()
-	$Minerals/Mineral3/Waypoint_Marker.hide()
-	$Minerals/Mineral4/Waypoint_Marker.hide()
-	$Minerals/Mineral5/Waypoint_Marker.hide()
 	$marketeer/Waypoint_Marker.hide()
+	$marketeer/PointLight2D7.hide()
 	$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 0.25
 	$CanvasLayer/Tracker/HBoxContainer/Mineral2.modulate.a = 0.25
-	$CanvasLayer/Tracker/HBoxContainer/Mineral3.modulate.a = 0.25
-	$CanvasLayer/Tracker/HBoxContainer/Mineral4.modulate.a = 0.25
-	$CanvasLayer/Tracker/HBoxContainer/Mineral5.modulate.a = 0.25
+	$CanvasLayer/Tracker/HBoxContainer/Mineral3.hide()
+	$CanvasLayer/Tracker/HBoxContainer/Mineral4.hide()
+	$CanvasLayer/Tracker/HBoxContainer/Mineral5.hide()
 	minerals_collected = 0
+
+func _on_pressure_plate_detector_body_entered(body: Node2D) -> void:
+	$Floor_Buttons/pressure_plate/AnimatedSprite2D.play("stepped_on")
+	await $Floor_Buttons/pressure_plate/AnimatedSprite2D.animation_finished
+	if door_opened == false:
+		door_opened = true
+		$player/Camera2D.global_position = $Doors/Door.global_position
+		$player/Camera2D.screen_shake(15, 8.0)
+		$Doors/Door/AnimationPlayer.play("open_door")
+		await $Doors/Door/AnimationPlayer.animation_finished
+		$player/Camera2D.global_position = $player.global_position
+
+func _on_mineral_6_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		$CanvasLayer/Tracker/HBoxContainer/Mineral1.modulate.a = 1.0
+		collect_mineral()
+		$NewMinerals/Mineral6.queue_free()
+
+func _on_mineral_7_body_entered(body: Node2D) -> void:
+	if body.name == "player":
+		$CanvasLayer/Tracker/HBoxContainer/Mineral2.modulate.a = 1.0
+		collect_mineral()
+		$NewMinerals/Mineral7.queue_free()
+
+func _on_flag_2_body_entered(body: Node2D) -> void:
+	$Flags/Flag2/PointLight2D7.show()
+	if body.name == "player":
+		body.play_end2_cutscene()
